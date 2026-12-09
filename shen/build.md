@@ -64,6 +64,16 @@ When the enemy comp matches a specific path below, use that as the base — it t
 5. Jak'Sho, The Protean
 6. Force of Nature
 
+### Heavy magic damage (Kaenic + Visage)
+1. Sunfire Aegis
+2. Mercury's Treads
+3. Kaenic Rookern
+4. Spirit Visage
+5. Jak'Sho, The Protean
+6. Force of Nature
+
+For 3+ AP sources with one or two AD enemies, where the Full AP path is wrong because a real AD threat needs Sunfire's armor. (Don't name the Full AP path's first item in this note: the picker reads each path's text for it.) Derived from the guide's item text (Kaenic first vs heavy magic damage; Force of Nature at 3+ AP); not one of its listed sets.
+
 ### Full AD enemy team
 1. Sunfire Aegis
 2. Plated Steelcaps
@@ -93,6 +103,36 @@ Guide Version 3. Early MR from Kaenic covers AP burst while Bramble/Thornmail ha
 6. Warmog's Armor
 
 Guide's original "Full Immortal" set. Warmog's needs room to disengage and regen — skip it against lockdown or % max-HP damage.
+
+### Vs tanks (damage over armor)
+1. Sunfire Aegis
+2. Mercury's Treads
+3. Riftmaker
+4. Spirit Visage
+5. Titanic Hydra
+6. Jak'Sho, The Protean
+
+Picked at 2+ tanks. Tanks deal little damage, so Unending Despair's armor buys less than Riftmaker and Titanic Hydra's % max-HP damage; Spirit Visage stays for Revitalize. Derived from the guide's item text (Titanic Hydra only as 4th item or later); not one of its listed sets.
+
+### Split push (never auto-picked)
+1. Sunfire Aegis
+2. Mercury's Treads
+3. Riftmaker
+4. Titanic Hydra
+5. Spirit Visage
+6. Jak'Sho, The Protean
+
+Your playbook's first win condition. Sunfire and Titanic Hydra clear waves (Shen's own clear is weak, see `macro.md`), Riftmaker for the 1v1. Take this only when you will actually side-lane, with R or the quest TP up. Derived from the guide's item text; not one of its listed sets.
+
+### Damage bruiser (playstyle — coach's call, never auto-picked)
+1. Heartsteel
+2. Plated Steelcaps
+3. Titanic Hydra
+4. Bandlepipes
+5. Thornmail
+6. Unending Despair
+
+Order of the most common Shen top build at Emerald+ on patch 16.23 (LoLalytics). Use it only when the enemy has no snowballing carry and no % max-HP damage champion (Vayne, Fiora, Gwen): it trades Spirit Visage's sustain and Mercury's MR for damage and HP, and the Revitalize and Grasp core this guide is built on gets weaker. Late-slot win rates on stat sites are lifted by long games, so don't read them as proof. Owned items stay; switch the un-owned tail only.
 
 ## Support (not auto-picked)
 

@@ -3,6 +3,7 @@
 Shen top, Bronze to Gold. Refreshed 2026-12-08 on patch 16.24 (guide updated 2026-11-19).
 
 - **Go-to:** Sunfire Aegis, Mercury's Treads, Unending Despair, Spirit Visage, Riftmaker, Jak'Sho. Full AP enemy team: Hollow Radiance, Kaenic Rookern first. Full AD: Steelcaps and Thornmail.
+- **Other paths** (`build.md`): Heavy magic damage (3+ AP, no healer), Mixed damage (healer or 2 AP), Vs tanks (2+ tanks), Warmog's, Split push (by choice), Damage bruiser (the coach unlocks it only when no enemy is snowballing and no % max-HP champion is in the game).
 - **Runes:** Grasp of the Undying, Shield Bash, Second Wind, Revitalize; Triumph and Last Stand. Flash and Ignite.
 - **Lane plan:** don't lose lane; 6 CS a minute; ward before the wave crosses mid; first back 1050-1350g on a crash.
 - **Matchups (Gold+, patch 16.23):** hardest are Aurora, Illaoi and Sett (48%); Hwei, Vel'Koz and Azir are the worst but rare; K'Sante, Akali, Sylas and Malphite are better than they feel (54-57%). Win rate is Shen's average, not a promise.

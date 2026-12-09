@@ -380,3 +380,13 @@ def test_base_line_counts_per_side():
     out = live._tower_state_summary(ev, 'ORDER')
     assert 'enemy fallen=[bot outer]' in out
     assert 'BASE: your inhibitors down 2/3 · your nexus turrets down 1/2 · enemy inhibitors down 1/3' in out
+
+
+def test_damage_playstyle_needs_a_quiet_enemy_team():
+    variants = [('Current build (go-to)', 'x'), ("Damage bruiser (playstyle — coach's call, never auto-picked)", 'x')]
+    calm = [_trynd(1, 1)]
+    assert len(live.allowed_playstyles(variants, calm, 900)) == 1
+    fed = [_trynd(6, 0)]
+    assert live.allowed_playstyles(variants, fed, 900) == []
+    pct = [{'championName': 'Vayne', 'position': 'BOTTOM', 'scores': {'kills': 0, 'deaths': 0, 'assists': 0}, 'items': []}]
+    assert live.allowed_playstyles(variants, pct, 900) == []

@@ -1473,7 +1473,8 @@ def enforce_swap_gates(live_build, gated_swaps, build_pick, my_items, item_index
 def allowed_playstyles(variants, enemies, game_time, item_index=None, latch=None):
     """Playstyle paths (heading has "coach's call") whose condition holds right now.
     Pure tank: an AD enemy is SNOWBALLING, or a % max-HP damage champ is in the game.
-    Survival: an AD or assassin enemy is SNOWBALLING. Any other: someone is SNOWBALLING."""
+    Survival: an AD or assassin enemy is SNOWBALLING. Damage: nobody is SNOWBALLING and no
+    % max-HP damage champ is in the game. Any other: someone is SNOWBALLING."""
     fed = [e for e in enemies if _enemy_threat_state(e, game_time, enemies, item_index, latch) == 'SNOWBALLING']
     fed_ad = any(classify_enemy(e.get('championName', ''), e.get('items') or [], item_index) == 'AD' for e in fed)
     fed_assassin = any('ASSASSIN' in enemy_threat_tags(e) for e in fed)
@@ -1487,6 +1488,8 @@ def allowed_playstyles(variants, enemies, game_time, item_index=None, latch=None
             ok = fed_ad or max_hp
         elif 'survival' in h:
             ok = fed_ad or fed_assassin
+        elif 'damage' in h:
+            ok = not fed and not max_hp     # safe to trade resists for damage
         else:
             ok = bool(fed)
         if ok:
