@@ -1,6 +1,6 @@
 # Shen — Build
 
-Source: BaLoRi's "My IMMORTAL Shen Build" (Mobafire, updated 2026-10-22). Lane build; same items in jungle (Mosstomper Seedling start).
+Source: BaLoRi's "My IMMORTAL Shen Build" (Mobafire, updated 2026-11-19; same items and runes as the 10-22 version). Checked against patch 16.24 on 2026-12-08: Riot's 16.22-16.24 notes change none of these items or runes (Shen's only change is Q's monster damage on 16.22). Lane build; same items in jungle (Mosstomper Seedling start).
 
 ## Summoner spells
 
@@ -32,6 +32,15 @@ Doran's Shield · Health Potion
 First back (1050–1350g): Bami's Cinder + Refillable Potion (+ Cloth Armor if gold allows). Then Bramble Vest before finishing Sunfire Aegis.
 
 Elixir of Iron is listed in every full build — buy it once you're at full items, before a decisive fight.
+
+## Top lane: first back and timing
+
+Bronze to Gold targets from your first three Shen games (4 to 5 gold-starved items by 30 min, 3.5 to 5.6 CS a minute); these are targets, not rules.
+
+- First back at 1050-1350g, on a crashed wave. Bami's Cinder + Refillable Potion. Against an AD jungler (Kha'Zix, Warwick and Shyvana killed you early) put Cloth Armor in and finish Bramble Vest before Sunfire Aegis.
+- Sunfire Aegis done by about 12-13 min, second item (boots) by about 16, three items by about 22. Missing the first target means farm and play for the next back, not an all-in.
+- About 6 CS a minute is a Gold-level target; every wave you skip for a ward or a safe position is worth less than the death it prevents.
+- Spirit Visage is the third or fourth item as the go-to has it. When behind against an AP lane opponent or a healer, take it third, ahead of Unending Despair.
 
 ## Build paths
 

@@ -1,6 +1,6 @@
 # Shen — Macro
 
-Lane states and map play for Shen top. Sources: the My Immortal guide (`meta.json`; it covers builds, not waves), this folder's `playbook.md`, Skill-Capped and Tacter Shen guides, and general wave guides (Guild Order, MetaBot). One Shen game logged, too few for numbers. Matchup-specific wave notes stay in `matchups.md`.
+Lane states and map play for Shen top. Sources: the My Immortal guide (`meta.json`; it covers builds, not waves), this folder's `playbook.md`, Skill-Capped and Tacter Shen guides, and general wave guides (Guild Order, MetaBot). Three Shen games logged (2026-11-11, 11-22, 12-08), too few for numbers beyond the gank pattern below. Matchup-specific wave notes stay in `matchups.md`.
 
 ## Lane states
 
@@ -9,6 +9,9 @@ Lane states and map play for Shen top. Sources: the My Immortal guide (`meta.jso
 3. **Shen's wave clear is weak.** Plan pushes a wave ahead: start a slow push early rather than trying to shove one wave late.
 4. **Shove before you ult.** A wave left pushing toward your tower while you R loses plates or the tower. Crash first, then R when the timing allows.
 5. **Back on a crash, never on a pushing wave.** Recalling while your wave pushes toward you hands them a free shove or a freeze. First back at about 1050 gold.
+
+6. **The jungler is the lane's real opponent early.** In two of your three Shen games the enemy jungler killed you 3 times in the first 13 min (Kha'Zix at 6:55, 9:42, 12:11; Warwick at 3:36, 8:05, 12:29). Ward the river or tri-bush before the wave pushes past mid-lane; when the jungler has not shown by 3:00 and your wave is pushing, back off to your tower. A gank that kills you also costs the wave, so dying is worth more than the 300 gold on the board.
+7. **Benchmark.** About 6 CS a minute is the Gold target (your games: 3.5, 4.3, 5.6). Check at 10:00 for 60 CS.
 
 ## After laning
 
