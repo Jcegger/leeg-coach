@@ -390,3 +390,20 @@ def test_damage_playstyle_needs_a_quiet_enemy_team():
     assert live.allowed_playstyles(variants, fed, 900) == []
     pct = [{'championName': 'Vayne', 'position': 'BOTTOM', 'scores': {'kills': 0, 'deaths': 0, 'assists': 0}, 'items': []}]
     assert live.allowed_playstyles(variants, pct, 900) == []
+
+
+def test_note_generators_skip_non_champions():
+    live.set_web_champ_index({1: 'Garen', 2: 'Dr. Mundo'})
+    try:
+        assert live.is_champion_name('Dr. Mundo') and live.is_champion_name('Garen')
+        for junk in ('Blue Caster Minion', 'Raptor', 'HoneyFruit', 'VoidMites', ''):
+            assert not live.is_champion_name(junk), junk
+        mdb = live.MatchupDB(client=object())
+        mdb.ensure_note_async('Dr. Mundo', 'Blue Caster Minion')
+        assert not mdb._pending
+        cdb = live.ChampDB(client=object())
+        cdb.ensure_note_async('Raptor')
+        assert not cdb._pending
+    finally:
+        live.set_web_champ_index({})
+    assert live.is_champion_name('Anything')       # empty index: allow, never block on a failed fetch

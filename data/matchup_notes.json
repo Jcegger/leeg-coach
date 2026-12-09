@@ -6027,6 +6027,41 @@
       "patch": "16.23",
       "generated_at": "2026-11-21",
       "notes": "- Mega Gnar's teamfight lockdown and burst damage from Gnar Gun and GNAR transformation catches Dr. Mundo immobile and vulnerable.\n- Play safe levels 1-3; Gnar out-trades early. Farm at range with Q Infected Bonesaw, avoid all-ins near minions.\n- Never chase Gnar into his team. Bait his Boomerang Throw, then all-in with E Blunt Force Trauma when it misses.\n- Post-6, Mega Gnar transforms into a teamfight threat. Use Maximum Dosage defensively; don't frontline into his ultimate cooldown window.\n- Mega Gnar's first Sundered Sky spike makes him tanky and threatening. Respect his damage; scale into Heartsteel and Warmog's.\n- Dr. Mundo dominates when Gnar is in mini form without his ultimate. All-in with W Heart Zapper active then.\n- Hold the wave near your tower. Gnar can all-in you with Mega transformation on a pushed wave; safety first.\n- Fleet Footwork\u2014sustain and kiting against Gnar's repeated short-range slows and trading damage during mini form poke phases.\n- Add Randuin's Omen to lower Mega Gnar's critical strike damage and reduce his teamfight burst when he transforms."
+    },
+    "renataglasc__blitzcrank": {
+      "player_display": "Renata Glasc",
+      "enemy_display": "Blitzcrank",
+      "patch": "16.23",
+      "generated_at": "2026-12-08",
+      "notes": "- Rocket Grab catches you out of position; one mistake means death or forced Bailout.\n- Play safe behind minions; avoid positioning where Blitzcrank can land a clean Rocket Grab.\n- Bait his Rocket Grab by repositioning unpredictably, then trade with Loyalty Program while he recovers.\n- Hostile Takeover turns Blitzcrank into a threat; stay grouped so allies can peel him.\n- Watch his first item spike around 10-12 minutes; respect the damage increase on Rocket Grab.\n- Post-Handshake root expiration is your window; reposition and land Loyalty Program before he resets.\n- Hold wave near your tower to minimize Rocket Grab danger and preserve escape routes.\n- Pick Aery for consistent shielding and poke pressure to offset his all-in threat potential.\n- Add Hollow Radiance to shield teammates and reduce Blitzcrank's burst damage in fights."
+    },
+    "renataglasc__zed": {
+      "player_display": "Renata Glasc",
+      "enemy_display": "Zed",
+      "patch": "16.23",
+      "generated_at": "2026-12-08",
+      "notes": "- Zed's Death Mark damage amplification and untargetability make him extremely difficult to interrupt or escape.\n- Play safe early; Zed outranges your Q and can all-in after level 3 with shadows.\n- Dodge his Q Razor Shuriken skillshots; never walk predictably into his W Living Shadow dash range.\n- Post-6, Death Mark forces you to position far back; use E Loyalty Program defensively immediately after his dash.\n- Zed's first item spike (usually Serrated Dirk) is dangerous; play under tower and avoid overextending before then.\n- You spike harder mid-game when grouping with allies; your W Bailout and E shields protect teammates from his burst.\n- Hold the wave near your tower; this denies Zed roaming opportunities and forces him to commit to all-ins.\n- Take Aftershock for survivability; the armor and damage reduction directly counters his burst combo pattern.\n- Build Zhonyas Hourglass as a defensive addition; the stasis stops Death Mark damage and buys ally time to respond."
+    },
+    "renataglasc__lux": {
+      "player_display": "Renata Glasc",
+      "enemy_display": "Lux",
+      "patch": "16.23",
+      "generated_at": "2026-12-08",
+      "notes": "- Threat: Light Binding roots you from distance; Final Spark combos with Illumination for massive burst damage.\n- Early: Safe farm levels 1-3. Respect Light Binding range; stay behind minions and avoid predictable positioning.\n- Trading: Bait Light Binding by moving unpredictably, then trade with Handshake root. Never fight in Lucent Singularity.\n- Post6: Final Spark adds nuke threat and refreshes Illumination. Play safer; use Bailout preemptively on squishies.\n- Spike: Lux spikes hardest with Liandry's Torment. Punish before first item completes; play aggressive levels 5-8.\n- Window: You spike at level 6 with Hostile Takeover; use it to catch her immobile frame.\n- Wave: Push wave into tower early. Lux struggles with proximity; force her to choose between defending and poking.\n- Rune: Aftershock mitigates Light Binding burst and provides tankiness for all-in fights.\n- Item: Hollow Radiance blocks her ability power scaling and provides healing reduction if she builds Liandry's."
+    },
+    "renataglasc__drmundo": {
+      "player_display": "Renata Glasc",
+      "enemy_display": "Dr. Mundo",
+      "patch": "16.23",
+      "generated_at": "2026-12-08",
+      "notes": "- Mundo's sustained damage and Health scaling make him tanky; his Q slows and his W persists.\n- Play safe levels 1-3; Mundo outtraces you. Farm with Q from range, avoid all-ins near him.\n- Bait his Goes Where He Pleases with Handshake root, then follow up with Loyalty Program shields.\n- Maximum Dosage heals and accelerates him; Hostile Takeover Berserk turns his tankiness into a threat.\n- First item (Hollow Radiance or Kaenic) strengthens Mundo's tankiness significantly; expect reduced kill pressure from you.\n- Renata Glasc gains edge when Mundo's cooldowns are down or when you catch him isolated post-teamfight.\n- Hold wave near your tower; Mundo has no gank setup, so deny him roam and slow his tempo.\n- Glacial Augment or Aery; Augment slows his all-in timing, Aery ensures shields land on scared teammates.\n- Morellonomicon reduces his Maximum Dosage healing and applies Grievous Wounds to counter his self-healing playstyle."
+    },
+    "renataglasc__jhin": {
+      "player_display": "Renata Glasc",
+      "enemy_display": "Jhin",
+      "patch": "16.23",
+      "generated_at": "2026-12-08",
+      "notes": "- Threat: Jhin's Deadly Flourish and Curtain Call piercing shots deal extreme range damage you cannot block.\n- Early: Play safe; Jhin outranges your abilities. Farm with Q when Jhin wastes Deadly Flourish cooldown.\n- Trading: Bait Deadly Flourish by repositioning unpredictably, then all-in with E and W for shield value.\n- Post6: Curtain Call forces you behind tower; stay grouped with allies to block shots with Bailout.\n- Spike: First Manamune spike is dangerous. Use E defensively and position behind minion waves constantly.\n- Window: When Jhin is out of ammo late game, engage with Q root into full combo.\n- Wave: Hold wave near your tower; Jhin punishes extended positioning with Deadly Flourish long-range picks.\n- Rune: Glacial Augment to slow Jhin and prevent his kiting when you land Handshake roots.\n- Item: Hollow Radiance blocks Curtain Call damage and provides tankiness against his execute burst potential."
     }
   }
 }
