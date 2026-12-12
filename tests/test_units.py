@@ -208,6 +208,29 @@ def test_champion_folders_parse():
             assert cd['win_conditions'], f'{folder}: playbook has no "## Win conditions"'
 
 
+def test_shen_full_immortal_pick():
+    """Shen's Warmog's set (heading 'few CC') is picked on a Standard comp with at most 1 hard-CC
+    enemy, no Warmog's blocker and under 3 AP; otherwise the go-to stays. Mundo is unaffected."""
+    sv = live.load_champ_data('shen', {})['build_variants']
+    pick = lambda **kw: live.pick_build_variant(sv, 'Standard', **kw)[0]
+    assert 'few cc' in pick(hard_cc=1, ap_count=1.5).lower()
+    assert 'few cc' in pick(hard_cc=0).lower()
+    assert 'few cc' not in pick(hard_cc=2).lower()
+    assert 'few cc' not in pick(hard_cc=1, no_warmogs=True).lower()
+    assert 'few cc' not in pick(hard_cc=1, ap_count=3).lower()
+    assert 'few cc' not in pick().lower()  # callers that don't pass hard_cc never get it
+    assert 'few cc' not in live.pick_build_variant(sv, 'Standard', hard_cc=1, tank_count=2)[0].lower()
+    mv = live.load_champ_data('mundo', {})['build_variants']
+    assert (live.pick_build_variant(mv, 'Standard', hard_cc=0)[0]
+            == live.pick_build_variant(mv, 'Standard')[0])
+
+
+def test_count_hard_cc():
+    en = [player('Blitzcrank', 'UTILITY', 'CHAOS'), player('Ashe', 'BOTTOM', 'CHAOS'), player('Zed', 'MIDDLE', 'CHAOS')]
+    assert live.count_hard_cc(en) == sum('HARD-CC' in live.enemy_threat_tags(e) for e in en)
+    assert live.count_hard_cc([]) == 0
+
+
 def _played_game(tracker, minutes=20, result=None):
     m = dict(ME, scores={'creepScore': 120, 'deaths': 0})
     evs = [{'EventName': 'GameEnd', 'Result': result}] if result else []

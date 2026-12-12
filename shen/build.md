@@ -94,7 +94,7 @@ Derived from the guide's item text (Steelcaps vs full AD with little CC, finish 
 
 Guide Version 3. Early MR from Kaenic covers AP burst while Bramble/Thornmail handles auto-attackers and healing.
 
-### Warmog's (Full Immortal)
+### Warmog's (Full Immortal): few CC
 1. Sunfire Aegis
 2. Mercury's Treads
 3. Kaenic Rookern
@@ -102,7 +102,7 @@ Guide Version 3. Early MR from Kaenic covers AP burst while Bramble/Thornmail ha
 5. Spirit Visage
 6. Warmog's Armor
 
-Guide's original "Full Immortal" set. Warmog's needs room to disengage and regen — skip it against lockdown or % max-HP damage.
+Guide's original "Full Immortal" set. Warmog's needs room to disengage and regen — skip it against lockdown or % max-HP damage. Picked automatically (Jay, 2026-12-12) when the enemy has at most 1 hard-CC champion, no lockdown or % max-HP champion (`_LOCKDOWN_CC_CHAMPS`, `_ANTI_WARMOGS_CHAMPS`) and under 3 AP sources; 2+ tanks still go to Vs tanks. The word "few CC" in this heading is what the picker looks for.
 
 ### Vs tanks (damage over armor)
 1. Sunfire Aegis
