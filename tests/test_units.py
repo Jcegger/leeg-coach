@@ -436,25 +436,28 @@ def _holder(name, *items):
 
 
 def test_warmogs_blocked_counts_enemy_items():
-    """Names (anti-Warmog's, lockdown) block Warmog's; so do 2+ enemies holding % HP damage items.
-    One holder doesn't: those items are common."""
+    """Names (anti-Warmog's, lockdown) block Warmog's; so do 3+ enemies holding % HP damage items.
+    One or two holders don't: those items are common (2+ blocked 53% of 91 logged games at game end)."""
     liandry, botrk = "Liandry's Torment", 'Blade of The Ruined King'
     assert not live.warmogs_blocked([])
     assert not live.warmogs_blocked([_holder('Garen'), _holder('Ashe')])
     assert live.warmogs_blocked([_holder('Vayne')])           # anti-Warmog's by name
     assert live.warmogs_blocked([_holder('Zac')])             # lockdown by name
     assert not live.warmogs_blocked([_holder('Garen', liandry), _holder('Ashe')])
-    assert live.warmogs_blocked([_holder('Garen', liandry), _holder('Ashe', botrk)])
+    assert not live.warmogs_blocked([_holder('Garen', liandry), _holder('Ashe', botrk)])
+    assert live.warmogs_blocked([_holder('Garen', liandry), _holder('Ashe', botrk), _holder('Jhin', 'Kraken Slayer')])
     assert not live.warmogs_blocked([_holder('Garen', liandry, botrk)])  # two items, one holder
     assert live.pct_hp_item_holders([_holder('Garen', liandry, botrk), _holder('Ashe', 'Kraken Slayer')]) == 2
 
 
-def test_damage_playstyle_blocked_by_two_pct_hp_item_holders():
+def test_damage_playstyle_blocked_by_three_pct_hp_item_holders():
     variants = [('Current build (go-to)', 'x'), ("Damage bruiser (playstyle — coach's call, never auto-picked)", 'x')]
     one = [_holder('Garen', "Liandry's Torment"), _holder('Ashe')]
-    two = [_holder('Garen', "Liandry's Torment"), _holder('Ashe', 'Blade of The Ruined King')]
+    two = one + [_holder('Jhin', 'Blade of The Ruined King')]
+    three = two + [_holder('Kai\'Sa', 'Kraken Slayer')]
     assert len(live.allowed_playstyles(variants, one, 900)) == 1
-    assert live.allowed_playstyles(variants, two, 900) == []
+    assert len(live.allowed_playstyles(variants, two, 900)) == 1
+    assert live.allowed_playstyles(variants, three, 900) == []
 
 
 def test_note_generators_skip_non_champions():

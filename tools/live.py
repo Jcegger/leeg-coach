@@ -1484,7 +1484,7 @@ def allowed_playstyles(variants, enemies, game_time, item_index=None, latch=None
     fed_ad = any(classify_enemy(e.get('championName', ''), e.get('items') or [], item_index) == 'AD' for e in fed)
     fed_assassin = any('ASSASSIN' in enemy_threat_tags(e) for e in fed)
     max_hp = any(normalize(e.get('championName', '')) in _ANTI_WARMOGS_CHAMPS for e in enemies) \
-        or pct_hp_item_holders(enemies) >= 2
+        or pct_hp_item_holders(enemies) >= PCT_HP_HOLDERS_TO_BLOCK
     out = []
     for heading, body in variants or []:
         h = heading.lower()
@@ -2277,7 +2277,9 @@ _LETHALITY_ITEM_NORMS = {normalize(n) for n in [
 
 # Items that deal % HP damage (the repo files them as such in COUNTER_ITEMS_BY_TAG['TANK'] and
 # filter_swaps' Kraken comment). Common (15 to 26 champs hold one in the logs), so one holder
-# means nothing; warmogs_blocked wants two.
+# means nothing. Measured on 91 logged games, blocked at game end (when Warmog's, the last item, is
+# bought): names alone 21%, plus 2+ holders 53%, plus 3+ holders 34%. 3 keeps Warmog's primary.
+PCT_HP_HOLDERS_TO_BLOCK = 3
 PCT_HP_ITEM_NORMS = {normalize(n) for n in [
     "Liandry's Torment", "Lord Dominik's Regards", 'Blade of The Ruined King', 'Kraken Slayer',
 ]}
@@ -2324,10 +2326,10 @@ _LOCKDOWN_CC_CHAMPS = set(
     "lissandra sejuani skarner zac".split()
 )
 def warmogs_blocked(enemies):
-    """Warmog's regen is unreliable: an anti-Warmog's (% max-HP) or lockdown champion by name, or 2+
+    """Warmog's regen is unreliable: an anti-Warmog's (% max-HP) or lockdown champion by name, or 3+
     enemies holding % HP damage items. Feeds pick_build_variant's no_warmogs for every champion."""
     names = {normalize(e.get('championName', '')) for e in enemies}
-    return bool(names & (_ANTI_WARMOGS_CHAMPS | _LOCKDOWN_CC_CHAMPS)) or pct_hp_item_holders(enemies) >= 2
+    return bool(names & (_ANTI_WARMOGS_CHAMPS | _LOCKDOWN_CC_CHAMPS)) or pct_hp_item_holders(enemies) >= PCT_HP_HOLDERS_TO_BLOCK
 
 
 _REFUSAL_PHRASES = {

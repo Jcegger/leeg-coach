@@ -20,14 +20,16 @@
   top quest grants TP anyway). Not yet seen in a live game. Pushed `f6f588c` first used a "≤1 hard CC" test; it was
   mine, not the guide's, and is gone.
 - Enemy items in the Warmog's blocker (2026-12-12, all champions): `warmogs_blocked` (`tools/live.py`) = anti-Warmog's
-  or lockdown name, or 2+ enemies holding a % HP item (`PCT_HP_ITEM_NORMS`: Liandry's, Lord Dominik's, BotRK, Kraken
-  Slayer); one holder is not enough, those items are on 15-26 champs in the logs. It feeds both pickers, `allowed_playstyles`
+  or lockdown name, or 3+ enemies holding a % HP item (`PCT_HP_ITEM_NORMS`: Liandry's, Lord Dominik's, BotRK, Kraken
+  Slayer); one or two holders are not enough, those items are on 15-26 champs in the logs (`PCT_HP_HOLDERS_TO_BLOCK`).
+  Over 91 logged games the blocker fires at game end (when Warmog's is bought) in 21% of games on names alone, 53% with
+  2+ holders, 34% with 3+; Jay wants Warmog's primary in normal matchups, so 3. It feeds both pickers, `allowed_playstyles`
   (`max_hp`) and the scenario harness. Champ select has no items, so it stays names-only there. Side fix: with a
   blocker on and 3+ AP, `pick_build_variant` now tries an AP path without Warmog's before a Standard one, so Shen
   keeps Heavy magic damage and Olaf gets Full AP (the only two champions whose picks changed in a sweep of every
   folder). Earlier replays were names-only; with the logged items, Thornmail over Warmog's opens by game end in 4 of
-  the 6 early-Full-Immortal games; the blocker moves 1 of them (Rumble, Rengar) to the Riftmaker set by game end, and the
-  Mordekaiser game ends in Heavy magic damage either way. Full Immortal holds in 4 of 9 games at game end.
+  the 6 early-Full-Immortal games; with 3+ no game moves to the Riftmaker set from items (the Irelia game does by name),
+  and the Mordekaiser game ends in Heavy magic damage either way. Full Immortal holds in 5 of 9 games at game end.
 - Game end check (2026-12-12): the only `None` since 12-03 (Sivir, 12-02 16:41, last poll 26:26) had no turret
   events in its last minute, so probably a surrender; `NEXUS_END_WINDOW_S` left at 60.
 - Jay's rule since 2026-11-22: commit and push finished work once `python tests/run.py` passes (in the local `CLAUDE.md`).
@@ -58,6 +60,7 @@
 
 - Warmog's (Full Immortal) is Shen's default, Riftmaker set only vs lockdown or % max-HP champions (Jay, 2026-12-12): the
   guide lists Full Immortal first and gives Warmog's no CC condition.
-- Warmog's is blocked by 2+ enemies holding % HP damage items, not 1 (Jay, 2026-12-12): the items are common and Warmog's is the last item.
+- Warmog's is blocked by 3+ enemies holding % HP damage items, not 1 or 2 (Jay, 2026-12-12): the items are common, Warmog's is the last item,
+  and 2+ blocked it in 53% of logged games. Keep Warmog's primary in normal matchups; the Riftmaker set must not over-fire.
 - Thornmail over Warmog's follows the guide's wording: basic-attack champions, not any healer (Jay, 2026-12-12).
 - Thornmail as a fixed slot-5 item stays reverted (`a0cff1f`); don't suggest it again unprompted. The swap is separate.
