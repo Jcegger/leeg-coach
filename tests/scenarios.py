@@ -23,8 +23,7 @@ def run(title, folder, me, enemies, game_time, coach_build=None):
     laner = next((e for e in enemies if my_pos and (e.get('position') or '').upper() == my_pos), None)
     laner_entry = cd['matchups'].get(normalize(laner.get('championName', ''))) if laner else None
     th = live.compute_team_threats(enemies, IDX)
-    no_w = any(normalize(e['championName']) in live._ANTI_WARMOGS_CHAMPS for e in enemies) or \
-        any(normalize(e['championName']) in live._LOCKDOWN_CC_CHAMPS for e in enemies)
+    no_w = live.warmogs_blocked(enemies)
     pick = live.pick_build_variant(cd['build_variants'], profile[0], preferred_tag=live.laner_build_tag(laner_entry),
                                    ap_count=profile[1], ad_count=profile[2],
                                    has_healer=bool(th['tags'].get('HEALING')), no_warmogs=no_w,

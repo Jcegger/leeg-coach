@@ -217,6 +217,8 @@ def test_shen_default_is_the_warmogs_set():
     assert "Warmog's Armor" in path() and 'Riftmaker' not in path()
     assert 'Riftmaker' in path(no_warmogs=True) and 'Warmog' not in path(no_warmogs=True)
     assert 'Heavy magic' in pick(ap_count=3, ad_count=2)[0]
+    assert 'Heavy magic' in pick(ap_count=3, ad_count=2, no_warmogs=True)[0]  # no Warmog's there anyway
+    assert 'Heavy magic' not in pick(ap_count=3, ad_count=3, no_warmogs=True)[0]
     assert 'vs tanks' in pick(tank_count=2)[0].lower()
     mv = live.load_champ_data('mundo', {})['build_variants']
     assert live.pick_build_variant(mv, 'Standard')[0].startswith('Current build')
@@ -426,6 +428,33 @@ def test_damage_playstyle_needs_a_quiet_enemy_team():
     assert live.allowed_playstyles(variants, fed, 900) == []
     pct = [{'championName': 'Vayne', 'position': 'BOTTOM', 'scores': {'kills': 0, 'deaths': 0, 'assists': 0}, 'items': []}]
     assert live.allowed_playstyles(variants, pct, 900) == []
+
+
+def _holder(name, *items):
+    return {'championName': name, 'position': 'MIDDLE', 'scores': {'kills': 0, 'deaths': 0, 'assists': 0},
+            'items': [item(n) for n in items]}
+
+
+def test_warmogs_blocked_counts_enemy_items():
+    """Names (anti-Warmog's, lockdown) block Warmog's; so do 2+ enemies holding % HP damage items.
+    One holder doesn't: those items are common."""
+    liandry, botrk = "Liandry's Torment", 'Blade of The Ruined King'
+    assert not live.warmogs_blocked([])
+    assert not live.warmogs_blocked([_holder('Garen'), _holder('Ashe')])
+    assert live.warmogs_blocked([_holder('Vayne')])           # anti-Warmog's by name
+    assert live.warmogs_blocked([_holder('Zac')])             # lockdown by name
+    assert not live.warmogs_blocked([_holder('Garen', liandry), _holder('Ashe')])
+    assert live.warmogs_blocked([_holder('Garen', liandry), _holder('Ashe', botrk)])
+    assert not live.warmogs_blocked([_holder('Garen', liandry, botrk)])  # two items, one holder
+    assert live.pct_hp_item_holders([_holder('Garen', liandry, botrk), _holder('Ashe', 'Kraken Slayer')]) == 2
+
+
+def test_damage_playstyle_blocked_by_two_pct_hp_item_holders():
+    variants = [('Current build (go-to)', 'x'), ("Damage bruiser (playstyle — coach's call, never auto-picked)", 'x')]
+    one = [_holder('Garen', "Liandry's Torment"), _holder('Ashe')]
+    two = [_holder('Garen', "Liandry's Torment"), _holder('Ashe', 'Blade of The Ruined King')]
+    assert len(live.allowed_playstyles(variants, one, 900)) == 1
+    assert live.allowed_playstyles(variants, two, 900) == []
 
 
 def test_note_generators_skip_non_champions():

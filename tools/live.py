@@ -1483,7 +1483,8 @@ def allowed_playstyles(variants, enemies, game_time, item_index=None, latch=None
     fed = [e for e in enemies if _enemy_threat_state(e, game_time, enemies, item_index, latch) == 'SNOWBALLING']
     fed_ad = any(classify_enemy(e.get('championName', ''), e.get('items') or [], item_index) == 'AD' for e in fed)
     fed_assassin = any('ASSASSIN' in enemy_threat_tags(e) for e in fed)
-    max_hp = any(normalize(e.get('championName', '')) in _ANTI_WARMOGS_CHAMPS for e in enemies)
+    max_hp = any(normalize(e.get('championName', '')) in _ANTI_WARMOGS_CHAMPS for e in enemies) \
+        or pct_hp_item_holders(enemies) >= 2
     out = []
     for heading, body in variants or []:
         h = heading.lower()
@@ -1857,13 +1858,19 @@ def pick_build_variant(variants, profile_kind, preferred_tag=None, ap_count=0, a
                 return heading, body
     if profile_kind == 'Standard' and no_warmogs:
         if ap_count >= 3:
-            # AP-heavy + Warmog's-bad laner: prefer a Standard variant with MR and no Warmog's
-            for heading, body in variants:
-                b_norm = normalize(body)
-                if (classify_variant(heading) == 'Standard'
-                        and 'warmog' not in b_norm
-                        and any(n in b_norm for n in _MR_PIVOT_NORMS)):
-                    return heading, body
+            # AP-heavy + Warmog's-bad laner: an AP-classified path with MR and no Warmog's first (Shen's
+            # 'Heavy magic damage' is built for exactly this comp; with item-aware blockers this rule fires
+            # in most late games and used to skip it), then a Standard variant with MR and no Warmog's.
+            for ap_only in ((True, False) if ad_count <= 2 else (False,)):
+                for heading, body in variants:
+                    b_norm = normalize(body)
+                    cv = classify_variant(heading)
+                    if ap_only and (cv != 'AP' or 'hollowradiance' in b_norm):
+                        continue
+                    if (not ap_only and cv != 'Standard') or 'warmog' in b_norm:
+                        continue
+                    if any(n in b_norm for n in _MR_PIVOT_NORMS):
+                        return heading, body
         for heading, body in variants:
             if classify_variant(heading) == 'Standard' and 'warmog' not in normalize(body):
                 return heading, body
@@ -2268,8 +2275,21 @@ _LETHALITY_ITEM_NORMS = {normalize(n) for n in [
 ]}
 
 
+# Items that deal % HP damage (the repo files them as such in COUNTER_ITEMS_BY_TAG['TANK'] and
+# filter_swaps' Kraken comment). Common (15 to 26 champs hold one in the logs), so one holder
+# means nothing; warmogs_blocked wants two.
+PCT_HP_ITEM_NORMS = {normalize(n) for n in [
+    "Liandry's Torment", "Lord Dominik's Regards", 'Blade of The Ruined King', 'Kraken Slayer',
+]}
+
+
 def _item_norms(enemy):
     return [normalize((it or {}).get('displayName', '')) for it in (enemy.get('items') or [])]
+
+
+def pct_hp_item_holders(enemies):
+    """How many enemies currently hold a % HP damage item (PCT_HP_ITEM_NORMS)."""
+    return sum(1 for e in enemies if any(n in PCT_HP_ITEM_NORMS for n in _item_norms(e)))
 
 
 def is_crit_builder(enemy):
@@ -2303,6 +2323,13 @@ _ANTI_WARMOGS_CHAMPS = set("camille fiora gwen irelia kogmaw urgot vayne".split(
 _LOCKDOWN_CC_CHAMPS = set(
     "lissandra sejuani skarner zac".split()
 )
+def warmogs_blocked(enemies):
+    """Warmog's regen is unreliable: an anti-Warmog's (% max-HP) or lockdown champion by name, or 2+
+    enemies holding % HP damage items. Feeds pick_build_variant's no_warmogs for every champion."""
+    names = {normalize(e.get('championName', '')) for e in enemies}
+    return bool(names & (_ANTI_WARMOGS_CHAMPS | _LOCKDOWN_CC_CHAMPS)) or pct_hp_item_holders(enemies) >= 2
+
+
 _REFUSAL_PHRASES = {
     "i don't have", "i do not have", "i cannot", "i can't",
     "doesn't appear to be", "does not appear to be",
@@ -7283,9 +7310,7 @@ def _main_loop(args, hosts, lockfile, available, override, champ_index, champ_ca
             laner_tag = laner_build_tag(laner_entry)
             _threats = compute_team_threats(enemies, item_index)
             has_healer = bool(_threats.get('tags', {}).get('HEALING'))
-            _has_anti_warmogs = any(normalize(e.get('championName', '')) in _ANTI_WARMOGS_CHAMPS for e in enemies)
-            _has_lockdown = any(normalize(e.get('championName', '')) in _LOCKDOWN_CC_CHAMPS for e in enemies)
-            no_warmogs = _has_anti_warmogs or _has_lockdown
+            no_warmogs = warmogs_blocked(enemies)
             build_pick = pick_build_variant(cdata['build_variants'], profile[0], preferred_tag=laner_tag, ap_count=profile[1], ad_count=profile[2], has_healer=has_healer, no_warmogs=no_warmogs, ap_assassin=has_ap_assassin(enemies, item_index), tank_count=count_tanks(enemies, item_index)) if cdata['build_variants'] else None
 
             sig = json.dumps({
@@ -7335,9 +7360,7 @@ def _main_loop(args, hosts, lockfile, available, override, champ_index, champ_ca
             profile = compute_damage_profile(cs_enemies)  # no items in champ select
             _cs_threats = compute_team_threats(cs_enemies)  # no items; healer detection by archetype only
             cs_has_healer = bool(_cs_threats.get('tags', {}).get('HEALING'))
-            _cs_anti_warmogs = any(normalize(e.get('championName', '')) in _ANTI_WARMOGS_CHAMPS for e in cs_enemies)
-            _cs_lockdown = any(normalize(e.get('championName', '')) in _LOCKDOWN_CC_CHAMPS for e in cs_enemies)
-            cs_no_warmogs = _cs_anti_warmogs or _cs_lockdown
+            cs_no_warmogs = warmogs_blocked(cs_enemies)  # no items in champ select: names only
             build_pick = pick_build_variant(cdata['build_variants'], profile[0], ap_count=profile[1], ad_count=profile[2], has_healer=cs_has_healer, no_warmogs=cs_no_warmogs, ap_assassin=has_ap_assassin(cs_enemies, item_index), tank_count=count_tanks(cs_enemies, item_index)) if cdata['build_variants'] and cs_enemies else None
 
             sig = json.dumps({

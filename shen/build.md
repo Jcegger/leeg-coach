@@ -52,7 +52,7 @@ Bronze to Gold targets from your first three Shen games (4 to 5 gold-starved ite
 5. Spirit Visage
 6. Warmog's Armor
 
-The guide's first-listed set (Jay, 2026-12-12: Warmog's is the default). Warmog's needs room to disengage and regen, so a lockdown or % max-HP champion on the enemy team switches to the Riftmaker set below. Keep Bramble Vest unfinished in inventory through the early items. Spirit Visage is never skipped.
+The guide's first-listed set (Jay, 2026-12-12: Warmog's is the default). Warmog's needs room to disengage and regen, so a lockdown or % max-HP champion on the enemy team, or 2+ enemies holding % HP damage items (Liandry's, Lord Dominik's, Blade of The Ruined King, Kraken Slayer), switches to the Riftmaker set below. Heavy magic damage (3+ AP) keeps its own path. Keep Bramble Vest unfinished in inventory through the early items. Spirit Visage is never skipped.
 
 ### Standard without Warmog's (Version 2, Riftmaker)
 1. Sunfire Aegis
@@ -62,7 +62,7 @@ The guide's first-listed set (Jay, 2026-12-12: Warmog's is the default). Warmog'
 5. Riftmaker
 6. Jak'Sho, The Protean
 
-The guide's Version 2. Used when the enemy has a lockdown or % max-HP champion (Zac, Sejuani, Vayne, Fiora, Gwen and so on). Keep Bramble Vest unfinished in inventory through the early items.
+The guide's Version 2. Used when the enemy has a lockdown or % max-HP champion (Zac, Sejuani, Vayne, Fiora, Gwen and so on) or 2+ enemies holding % HP damage items. Keep Bramble Vest unfinished in inventory through the early items.
 
 When the enemy comp matches a specific path below, use that as the base — it takes priority over the go-to. Situational swaps still apply on top.
 
