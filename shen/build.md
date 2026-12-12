@@ -40,7 +40,7 @@ Bronze to Gold targets from your first three Shen games (4 to 5 gold-starved ite
 - First back at 1050-1350g, on a crashed wave. Bami's Cinder + Refillable Potion. Against an AD jungler (Kha'Zix, Warwick and Shyvana killed you early) put Cloth Armor in and finish Bramble Vest before Sunfire Aegis.
 - Sunfire Aegis done by about 12-13 min, second item (boots) by about 16, three items by about 22. Missing the first target means farm and play for the next back, not an all-in.
 - About 6 CS a minute is a Gold-level target; every wave you skip for a ward or a safe position is worth less than the death it prevents.
-- Spirit Visage is the third or fourth item as the go-to has it. When behind against an AP lane opponent or a healer, take it third, ahead of Unending Despair.
+- Spirit Visage is the fifth item in the go-to (fourth in the Riftmaker set). When behind against an AP lane opponent or a healer, take it third, ahead of Unending Despair.
 
 ## Build paths
 
@@ -148,7 +148,7 @@ Grounded in the go-to path (slot 6 = Warmog's Armor); the Riftmaker set has its 
 - Hollow Radiance over Sunfire Aegis — AP lane opponent; build Bami's Cinder into Hollow Radiance instead
 - Plated Steelcaps over Mercury's Treads — full AD team with little CC (Tryndamere, Yasuo, Master Yi), or one SNOWBALLING auto-attacker (crit or attack-speed build)
 - Kaenic Rookern over Unending Despair — heavy magic damage; buy it right after the first item
-- Thornmail over Warmog's Armor — auto-attack reliant carries or healers; finish the Bramble Vest you already hold
+- Thornmail over Warmog's Armor — 2+ basic-attack carriers (attack-speed or crit), or one SNOWBALLING healer or basic-attack carrier; finish the Bramble Vest you already hold (the guide: Thornmail is for champions that mostly use basic attacks)
 - Thornmail over Riftmaker — Riftmaker set only: auto-attack reliant carries or healers; finish the Bramble Vest you already hold
 - Force of Nature over Warmog's Armor — 3+ AP enemies
 - Force of Nature over Jak'Sho, The Protean — Riftmaker set only: 3+ AP enemies

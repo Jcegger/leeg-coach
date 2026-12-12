@@ -223,9 +223,25 @@ def test_shen_default_is_the_warmogs_set():
 
 
 def test_count_hard_cc():
-    en = [player('Blitzcrank', 'UTILITY', 'CHAOS'), player('Ashe', 'BOTTOM', 'CHAOS'), player('Zed', 'MIDDLE', 'CHAOS')]
-    assert live.count_hard_cc(en) == sum('HARD-CC' in live.enemy_threat_tags(e) for e in en)
+    en = [player('Blitzcrank', 'UTILITY', 'CHAOS'), player('Zed', 'MIDDLE', 'CHAOS'), player('Warwick', 'JUNGLE', 'CHAOS')]
+    assert live.count_hard_cc(en) == 2  # Blitzcrank and Warwick; Zed is an assassin with no hard CC
     assert live.count_hard_cc([]) == 0
+
+
+def test_thornmail_over_warmogs_needs_real_auto_attackers():
+    """Shen's 'Thornmail over Warmog's Armor' (the guide: champions that mostly use basic attacks) opens on 2+
+    attack-speed/crit carriers; one healer alone doesn't. Other Thornmail swaps keep the loose gate."""
+    swaps = [('Thornmail', "Warmog's Armor", 'x'), ('Thornmail', "Jak'Sho, The Protean", 'y')]
+    def offered(*names):
+        en = [{'championName': n, 'items': []} for n in names]
+        return [(n, o) for n, o, _ in live.filter_swaps(swaps, en, 1, 3, 'TOP', 0, IX)]
+    warmogs = ('Thornmail', "Warmog's Armor")
+    jaksho = ('Thornmail', "Jak'Sho, The Protean")
+    assert warmogs not in offered('Volibear', 'Zed', 'Blitzcrank')   # one healer
+    assert jaksho in offered('Volibear', 'Zed', 'Blitzcrank')        # loose gate unchanged
+    assert warmogs not in offered('Jinx', 'Zed', 'Blitzcrank')       # one carrier
+    assert warmogs in offered('Jinx', "Kai'Sa", 'Zed')               # two carriers
+    assert warmogs not in offered('Zed', 'Blitzcrank')               # nothing to reflect
 
 
 def _played_game(tracker, minutes=20, result=None):

@@ -2515,8 +2515,16 @@ def filter_swaps(swaps, enemies, ap, ad, player_pos='', game_time=0, item_index=
 
     Performance-based build adjustments (fed carry mid-game) are left to the coach's
     own reasoning via THREAT ASSESSMENT and enemy KDA — not the filter's job.
+
+    Thornmail over Warmog's Armor (Shen) is stricter than Thornmail over anything else:
+    the guide wants it against champions that mostly use basic attacks, and any healer
+    or attack-speed champ (one Volibear) opened the swap in 5 of 6 games, so the coach
+    always dropped Warmog's. It needs 2+ basic-attack carriers (CRIT or ATTACK-SPEED, not
+    AP on-hit), or one SNOWBALLING healer or basic-attack carrier.
     """
     enemy_tags = set()
+    aa_carriers = 0
+    fed_thorn_target = False
     crit_count = 0
     fed_crit = False
     fed_autoattacker = False
@@ -2534,6 +2542,11 @@ def filter_swaps(swaps, enemies, ap, ad, player_pos='', game_time=0, item_index=
         if fed and ('CRIT' in tags or 'ATTACK-SPEED' in tags) and \
                 classify_enemy(e.get('championName', ''), e.get('items') or [], item_index) != 'AP':
             fed_autoattacker = True
+        is_aa = ('CRIT' in tags or 'ATTACK-SPEED' in tags) and \
+            classify_enemy(e.get('championName', ''), e.get('items') or [], item_index) != 'AP'
+        aa_carriers += is_aa
+        if fed and (is_aa or 'HEALING' in tags):
+            fed_thorn_target = True
 
     bot_role = player_pos in ('BOTTOM', 'UTILITY')
 
@@ -2551,7 +2564,10 @@ def filter_swaps(swaps, enemies, ap, ad, player_pos='', game_time=0, item_index=
     for new_item, old_item, condition in swaps:
         item_l = new_item.lower()
         if 'thornmail' in item_l or 'mortal reminder' in item_l:
-            if 'HEALING' in enemy_tags or 'ATTACK-SPEED' in enemy_tags:
+            if 'warmog' in old_item.lower() and 'thornmail' in item_l:
+                if aa_carriers >= 2 or fed_thorn_target:
+                    result.append((new_item, old_item, condition))
+            elif 'HEALING' in enemy_tags or 'ATTACK-SPEED' in enemy_tags:
                 result.append((new_item, old_item, condition))
         elif 'randuin' in item_l:
             if crit_count >= randuin_threshold:

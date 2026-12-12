@@ -13,7 +13,9 @@
   the default (`shen/build.md`); with a lockdown or % max-HP champion (`no_warmogs`) the picker takes the Riftmaker set
   (Version 2). Why: in 9 logged games Warmog's was never bought, because the old picker never matched that path and its
   swap lost to Thornmail. Replay of those 9 comps (names only): Full Immortal 6, Riftmaker set 1, Heavy magic 2.
-  Thornmail is a swap over Warmog's (or over Riftmaker in the Riftmaker set), as the guide has it. Titanic stays in Vs
+  Thornmail is a swap over Warmog's (or over Riftmaker in the Riftmaker set). Over Warmog's it needs 2+ basic-attack
+  carriers or a SNOWBALLING healer or carrier (`filter_swaps`); the loose "any healer" gate offered it in 5 of those 6
+  games, now 2 (names-only replay). Titanic stays in Vs
   tanks and Split push (the guide: only after 3 core items, "I will always choose any other"). Flash/Ignite stays (the
   top quest grants TP anyway). Not yet seen in a live game. Pushed `f6f588c` first used a "≤1 hard CC" test; it was
   mine, not the guide's, and is gone.
@@ -24,7 +26,8 @@
 ## Next (after Jay's next game)
 
 0. After the next Shen game: the log's first `response` build should be the Full Immortal set (Riftmaker set only vs a
-   lockdown or % max-HP champion), and Thornmail should come in over Warmog's, not Kaenic or Unending. Churn re-measure (item 3) is overdue.
+   lockdown or % max-HP champion). Thornmail should replace Warmog's only against 2+ basic-attack carriers or a fed
+   healer, not Kaenic or Unending. Churn re-measure (item 3) is overdue.
 
 1. `grep "game end:" tools/leeg.log`: if a game ended on the nexus but still saved `None`, widen `NEXUS_END_WINDOW_S`
    or find why the last polls dropped.
@@ -46,4 +49,5 @@
 
 - Warmog's (Full Immortal) is Shen's default, Riftmaker set only vs lockdown or % max-HP champions (Jay, 2026-12-12): the
   guide lists Full Immortal first and gives Warmog's no CC condition.
-- Thornmail in slot 5 stays reverted (`a0cff1f`); don't suggest it again unprompted.
+- Thornmail over Warmog's follows the guide's wording: basic-attack champions, not any healer (Jay, 2026-12-12).
+- Thornmail as a fixed slot-5 item stays reverted (`a0cff1f`); don't suggest it again unprompted. The swap is separate.
