@@ -64,3 +64,12 @@
   and 2+ blocked it in 53% of logged games. Keep Warmog's primary in normal matchups; the Riftmaker set must not over-fire.
 - Thornmail over Warmog's follows the guide's wording: basic-attack champions, not any healer (Jay, 2026-12-12).
 - Thornmail as a fixed slot-5 item stays reverted (`a0cff1f`); don't suggest it again unprompted. The swap is separate.
+
+## Rejected
+
+- A "few hard CC" gate for Warmog's (`f6f588c`): my own test, not the guide's; gone since 2026-12-12.
+- Blocking Warmog's on any enemy holding a % HP item (87% of logged games at game end) or on 2+ holders (53%, over-fires):
+  3+ is 34% (names alone 21%). Measured over `tools/leeg.log*` enemy snapshots; the scripts were scratch, redo from
+  the `enemy: <champ> items=[...]` lines.
+- Loosening "Thornmail over Warmog's" to any healer or attack-speed enemy: opened in 5 of 6 games, so Warmog's never stayed.
+
