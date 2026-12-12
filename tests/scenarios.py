@@ -29,8 +29,7 @@ def run(title, folder, me, enemies, game_time, coach_build=None):
                                    ap_count=profile[1], ad_count=profile[2],
                                    has_healer=bool(th['tags'].get('HEALING')), no_warmogs=no_w,
                                    ap_assassin=live.has_ap_assassin(enemies, IDX),
-                                   tank_count=live.count_tanks(enemies, IDX),
-                                   hard_cc=live.count_hard_cc(enemies))
+                                   tank_count=live.count_tanks(enemies, IDX))
     print('pick:', pick[0], '|', live.build_path_summary(pick[1]))
     # --- render_in_game trigger block (copied order) ---
     active = live.filter_swaps(cd.get('swaps') or [], enemies, profile[1], profile[2], my_pos, game_time, IDX)

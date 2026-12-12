@@ -208,21 +208,18 @@ def test_champion_folders_parse():
             assert cd['win_conditions'], f'{folder}: playbook has no "## Win conditions"'
 
 
-def test_shen_full_immortal_pick():
-    """Shen's Warmog's set (heading 'few CC') is picked on a Standard comp with at most 1 hard-CC
-    enemy, no Warmog's blocker and under 3 AP; otherwise the go-to stays. Mundo is unaffected."""
+def test_shen_default_is_the_warmogs_set():
+    """Shen's go-to is the guide's Full Immortal (Warmog's) set. A lockdown or % max-HP champion
+    (no_warmogs) moves it to the Riftmaker set; heavy AP and 2+ tanks keep their own paths."""
     sv = live.load_champ_data('shen', {})['build_variants']
-    pick = lambda **kw: live.pick_build_variant(sv, 'Standard', **kw)[0]
-    assert 'few cc' in pick(hard_cc=1, ap_count=1.5).lower()
-    assert 'few cc' in pick(hard_cc=0).lower()
-    assert 'few cc' not in pick(hard_cc=2).lower()
-    assert 'few cc' not in pick(hard_cc=1, no_warmogs=True).lower()
-    assert 'few cc' not in pick(hard_cc=1, ap_count=3).lower()
-    assert 'few cc' not in pick().lower()  # callers that don't pass hard_cc never get it
-    assert 'few cc' not in live.pick_build_variant(sv, 'Standard', hard_cc=1, tank_count=2)[0].lower()
+    pick = lambda **kw: live.pick_build_variant(sv, 'Standard', **kw)
+    path = lambda **kw: live.build_path_summary(pick(**kw)[1])
+    assert "Warmog's Armor" in path() and 'Riftmaker' not in path()
+    assert 'Riftmaker' in path(no_warmogs=True) and 'Warmog' not in path(no_warmogs=True)
+    assert 'Heavy magic' in pick(ap_count=3, ad_count=2)[0]
+    assert 'vs tanks' in pick(tank_count=2)[0].lower()
     mv = live.load_champ_data('mundo', {})['build_variants']
-    assert (live.pick_build_variant(mv, 'Standard', hard_cc=0)[0]
-            == live.pick_build_variant(mv, 'Standard')[0])
+    assert live.pick_build_variant(mv, 'Standard')[0].startswith('Current build')
 
 
 def test_count_hard_cc():

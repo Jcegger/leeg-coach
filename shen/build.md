@@ -1,6 +1,6 @@
 # Shen — Build
 
-Source: BaLoRi's "My IMMORTAL Shen Build" (Mobafire, updated 2026-11-19; same items and runes as the 10-22 version). Checked against patch 16.24 on 2026-12-08: Riot's 16.22-16.24 notes change none of these items or runes (Shen's only change is Q's monster damage on 16.22). Lane build; same items in jungle (Mosstomper Seedling start).
+Source: BaLoRi's "My IMMORTAL Shen Build" (Mobafire, updated 2026-11-19; same items and runes as the 10-22 version). Item sets and last-item options re-read from the guide on 2026-12-12 (Jay pasted its text and item screenshot): it lists Full Immortal first and gives Warmog's as its first last-item option, with no CC condition. Checked against patch 16.24 on 2026-12-08: Riot's 16.22-16.24 notes change none of these items or runes (Shen's only change is Q's monster damage on 16.22). Lane build; same items in jungle (Mosstomper Seedling start).
 
 ## Summoner spells
 
@@ -44,7 +44,17 @@ Bronze to Gold targets from your first three Shen games (4 to 5 gold-starved ite
 
 ## Build paths
 
-### Current build (go-to)
+### Current build (go-to): Full Immortal
+1. Sunfire Aegis
+2. Mercury's Treads
+3. Kaenic Rookern
+4. Unending Despair
+5. Spirit Visage
+6. Warmog's Armor
+
+The guide's first-listed set (Jay, 2026-12-12: Warmog's is the default). Warmog's needs room to disengage and regen, so a lockdown or % max-HP champion on the enemy team switches to the Riftmaker set below. Keep Bramble Vest unfinished in inventory through the early items. Spirit Visage is never skipped.
+
+### Standard without Warmog's (Version 2, Riftmaker)
 1. Sunfire Aegis
 2. Mercury's Treads
 3. Unending Despair
@@ -52,7 +62,7 @@ Bronze to Gold targets from your first three Shen games (4 to 5 gold-starved ite
 5. Riftmaker
 6. Jak'Sho, The Protean
 
-Guide's recommended set (Version 2). Keep Bramble Vest unfinished in inventory through the early items. Spirit Visage is never skipped.
+The guide's Version 2. Used when the enemy has a lockdown or % max-HP champion (Zac, Sejuani, Vayne, Fiora, Gwen and so on). Keep Bramble Vest unfinished in inventory through the early items.
 
 When the enemy comp matches a specific path below, use that as the base — it takes priority over the go-to. Situational swaps still apply on top.
 
@@ -94,16 +104,6 @@ Derived from the guide's item text (Steelcaps vs full AD with little CC, finish 
 
 Guide Version 3. Early MR from Kaenic covers AP burst while Bramble/Thornmail handles auto-attackers and healing.
 
-### Warmog's (Full Immortal): few CC
-1. Sunfire Aegis
-2. Mercury's Treads
-3. Kaenic Rookern
-4. Unending Despair
-5. Spirit Visage
-6. Warmog's Armor
-
-Guide's original "Full Immortal" set. Warmog's needs room to disengage and regen — skip it against lockdown or % max-HP damage. Picked automatically (Jay, 2026-12-12) when the enemy has at most 1 hard-CC champion, no lockdown or % max-HP champion (`_LOCKDOWN_CC_CHAMPS`, `_ANTI_WARMOGS_CHAMPS`) and under 3 AP sources; 2+ tanks still go to Vs tanks. The word "few CC" in this heading is what the picker looks for.
-
 ### Vs tanks (damage over armor)
 1. Sunfire Aegis
 2. Mercury's Treads
@@ -143,14 +143,15 @@ Start World Atlas · Health Potion · Stealth Ward.
 
 ## Situational item swaps
 
-Grounded in the go-to path (slot 6 = Jak'Sho, The Protean).
+Grounded in the go-to path (slot 6 = Warmog's Armor); the Riftmaker set has its own rules for Riftmaker and Jak'Sho.
 
 - Hollow Radiance over Sunfire Aegis — AP lane opponent; build Bami's Cinder into Hollow Radiance instead
 - Plated Steelcaps over Mercury's Treads — full AD team with little CC (Tryndamere, Yasuo, Master Yi), or one SNOWBALLING auto-attacker (crit or attack-speed build)
 - Kaenic Rookern over Unending Despair — heavy magic damage; buy it right after the first item
-- Thornmail over Riftmaker — auto-attack reliant carries or healers; finish the Bramble Vest you already hold
-- Warmog's Armor over Riftmaker — few hard-CC enemies and no % max-HP damage; lets you reset fights at full HP
-- Force of Nature over Jak'Sho, The Protean — 3+ AP enemies
+- Thornmail over Warmog's Armor — auto-attack reliant carries or healers; finish the Bramble Vest you already hold
+- Thornmail over Riftmaker — Riftmaker set only: auto-attack reliant carries or healers; finish the Bramble Vest you already hold
+- Force of Nature over Warmog's Armor — 3+ AP enemies
+- Force of Nature over Jak'Sho, The Protean — Riftmaker set only: 3+ AP enemies
 
 ## Boots options
 

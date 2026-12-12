@@ -1830,7 +1830,7 @@ def laner_build_tag(matchup_entry):
     return None
 
 
-def pick_build_variant(variants, profile_kind, preferred_tag=None, ap_count=0, ad_count=0, has_healer=False, no_warmogs=False, ap_assassin=False, tank_count=0, hard_cc=99):
+def pick_build_variant(variants, profile_kind, preferred_tag=None, ap_count=0, ad_count=0, has_healer=False, no_warmogs=False, ap_assassin=False, tank_count=0):
     """Match comp profile to a build.md variant. preferred_tag (from a matchup
     note 'Build:' line) is tried first; falls back to damage profile, then Standard.
 
@@ -1842,10 +1842,7 @@ def pick_build_variant(variants, profile_kind, preferred_tag=None, ap_count=0, a
     - 2 AP (tanks not counted) including an AP assassin: prefer a 'mixed' path with MR —
       the go-to path has no MR until slot 6, too late vs Fizz/Kat/LeBlanc burst.
     - 2+ tanks (unless the comp is heavy AP): prefer a 'vs Tanks' path if the champ has one.
-      ('Pure tank' on Mundo is a playstyle, never auto-picked — classify_variant returns None.)
-    - Few CC: a Standard comp with no Warmog's blocker (no_warmogs False), at most 1 hard-CC enemy and
-      under 3 AP sources takes a path whose heading says 'few cc' (Shen's Full Immortal, the guide's
-      Warmog's set). hard_cc defaults to 99, so callers that don't pass it never get it."""
+      ('Pure tank' on Mundo is a playstyle, never auto-picked — classify_variant returns None.)"""
     if preferred_tag:
         tag_norm = normalize(preferred_tag)
         for heading, body in variants:
@@ -1857,10 +1854,6 @@ def pick_build_variant(variants, profile_kind, preferred_tag=None, ap_count=0, a
     if tank_count >= 2 and profile_kind != 'AP':
         for heading, body in variants:
             if 'vs tanks' in heading.lower():
-                return heading, body
-    if profile_kind == 'Standard' and not no_warmogs and hard_cc <= 1 and ap_count < 3:
-        for heading, body in variants:
-            if 'few cc' in heading.lower():
                 return heading, body
     if profile_kind == 'Standard' and no_warmogs:
         if ap_count >= 3:
@@ -7277,7 +7270,7 @@ def _main_loop(args, hosts, lockfile, available, override, champ_index, champ_ca
             _has_anti_warmogs = any(normalize(e.get('championName', '')) in _ANTI_WARMOGS_CHAMPS for e in enemies)
             _has_lockdown = any(normalize(e.get('championName', '')) in _LOCKDOWN_CC_CHAMPS for e in enemies)
             no_warmogs = _has_anti_warmogs or _has_lockdown
-            build_pick = pick_build_variant(cdata['build_variants'], profile[0], preferred_tag=laner_tag, ap_count=profile[1], ad_count=profile[2], has_healer=has_healer, no_warmogs=no_warmogs, ap_assassin=has_ap_assassin(enemies, item_index), tank_count=count_tanks(enemies, item_index), hard_cc=count_hard_cc(enemies)) if cdata['build_variants'] else None
+            build_pick = pick_build_variant(cdata['build_variants'], profile[0], preferred_tag=laner_tag, ap_count=profile[1], ad_count=profile[2], has_healer=has_healer, no_warmogs=no_warmogs, ap_assassin=has_ap_assassin(enemies, item_index), tank_count=count_tanks(enemies, item_index)) if cdata['build_variants'] else None
 
             sig = json.dumps({
                 'mode': 'game',
@@ -7329,7 +7322,7 @@ def _main_loop(args, hosts, lockfile, available, override, champ_index, champ_ca
             _cs_anti_warmogs = any(normalize(e.get('championName', '')) in _ANTI_WARMOGS_CHAMPS for e in cs_enemies)
             _cs_lockdown = any(normalize(e.get('championName', '')) in _LOCKDOWN_CC_CHAMPS for e in cs_enemies)
             cs_no_warmogs = _cs_anti_warmogs or _cs_lockdown
-            build_pick = pick_build_variant(cdata['build_variants'], profile[0], ap_count=profile[1], ad_count=profile[2], has_healer=cs_has_healer, no_warmogs=cs_no_warmogs, ap_assassin=has_ap_assassin(cs_enemies, item_index), tank_count=count_tanks(cs_enemies, item_index), hard_cc=count_hard_cc(cs_enemies)) if cdata['build_variants'] and cs_enemies else None
+            build_pick = pick_build_variant(cdata['build_variants'], profile[0], ap_count=profile[1], ad_count=profile[2], has_healer=cs_has_healer, no_warmogs=cs_no_warmogs, ap_assassin=has_ap_assassin(cs_enemies, item_index), tank_count=count_tanks(cs_enemies, item_index)) if cdata['build_variants'] and cs_enemies else None
 
             sig = json.dumps({
                 'mode': 'cs',
